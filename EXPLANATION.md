@@ -12,7 +12,7 @@ The original condition relied on a truthiness check:
 
 Since plain objects are truthy in JavaScript, a token stored as a plain object (e.g. `{ accessToken, expiresAt }`) would bypass the refresh logic even though it was not a valid `OAuth2Token` instance. As a result, the client could skip refreshing an invalid token.
 
-**Bug 2 - Header mutation**
+**safety/scalability issue - Header mutation**
 
 When adding the `Authorization` header, the code reused `opts.headers` directly. This mutated the caller's object, which could cause unexpected side effects if the same headers object was reused elsewhere.
 
